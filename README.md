@@ -19,6 +19,7 @@ Lead a virtual team of AI colleagues on your Mac, by chat. Each "persona" is a l
 - [First steps](#first-steps)
 - [Everyday use](#everyday-use)
 - [External chats: personas answer your IM for you](#external-chats-personas-answer-your-im-for-you)
+- [Use it from your phone](#use-it-from-your-phone)
 - [Plugins](#plugins)
 - [Privacy and security](#privacy-and-security)
 - [Updates](#updates)
@@ -68,6 +69,7 @@ What is done, what is being worked on, and what comes next. What each version ch
 - **Project knowledge base**: personas keep notes per project as they work, with nothing for you to set up. Every project has fixed pages, each with one job: Overview, Now (the current focus and work in flight), To-do, Decisions, Versions, and a repository's Architecture and Known issues. Personas write the conclusion first, one thing per line, give every page a one-sentence summary, and every page says who verified it when; pages not verified for a while are marked. A Projects page shows the tree, all open to-dos, open issues and decisions gathered from the pages, and a search over every project; you can read, edit, mark a page verified, see the history and revert. "Tidy" hands a project's notes to a persona to put everything in its place (optionally reading its past tasks too), and a repository keeps the lessons personas learned there. Ask about a project in any chat and the persona reads its notes and cites the page, a link that opens it. Plain Markdown files your personas' commands cannot reach.
 - **Subscription sign-in status**: Settings shows whether a Claude or ChatGPT subscription sign-in still works (checked at start and once a day, without a model call); when it expires, a banner says so with Sign in again, and personas on it wait instead of switching models.
 - **Git over HTTPS**: a Full access persona's git borrows your own git sign-ins, one command at a time, without the keychain being opened to it.
+- **Phone and other computers**: the same PM Bridge from your phone over Tailscale: a phone layout (tab bar, pages that slide in, bottom sheets), an Android app that keeps several Macs (add one by scanning its code), and a remote password plus an authenticator code per device; nothing is opened to the internet.
 - **Everyday**: file previews (PDF, Word, Excel), a side chat, a terminal panel, web search, usage and cost, feedback straight to a GitHub issue, automatic updates, English and Chinese, packages for Apple silicon and Intel Macs.
 
 ### In progress
@@ -190,6 +192,42 @@ Once you bring in IM chats such as Feishu, the **External chats** page in the si
 
 ---
 
+## Use it from your phone
+
+Your phone, or another computer, can use the same PM Bridge: the same chats, cards and tasks, at the same time. Everything still runs on your Mac; the phone shows it and sends what you type. The connection goes over [Tailscale](https://tailscale.com), a private network of your own devices, so nothing is opened to the internet.
+
+### Set up once on the Mac
+
+1. Install Tailscale on the Mac and sign in (free for personal use).
+2. In Terminal, run these two lines once (they stay after a restart):
+
+   ```bash
+   tailscale serve --bg 14840
+   tailscale serve --bg --https=8443 14841
+   ```
+
+   The first gives the Mac a fixed address such as `https://your-mac.tail1234.ts.net`, with a real certificate, reachable only by your own devices; the second serves interactive cards. The first time, Tailscale may print a link asking you to turn on **Serve** for your network: open it and turn it on, and the command goes on by itself.
+3. In PM Bridge open **Settings → Permissions & security → Remote access** and follow its steps: paste that address, set a remote password (at least 10 characters), bind an authenticator app (scan its code, then type one 6-digit code), and turn it **On**. While it is on, the Mac does not go to sleep.
+
+### On the phone
+
+1. Install Tailscale, sign in to the same account, and keep it on.
+2. Install the PM Bridge phone app (Android 7 or later: the `.apk` attached to a release, when the release includes one).
+3. In the app: **Add a computer → Scan**, and scan the code under step 4 of the Remote access page (or type the address).
+4. Sign in with the remote password and a code from your authenticator. After that, a device asks only for a code, at the day's first sign-in.
+
+**"Cannot look up the Mac's address"**: turn Tailscale off and on again on the phone, then retry. An app installed after Tailscale started is often left out of it until then, even when the phone's browser already reaches the Mac.
+
+### Everyday
+
+- PM Bridge has to be running on the Mac; when it quits, the phone cannot connect.
+- The app keeps a list of Macs: switch between them under **Me → Current computer → Switch**, where you can also rename one, change its address or remove it.
+- **Me → Sign out** signs this device out. On the Mac, the Remote access page lists the signed-in devices and every sign-in; sign one device or all of them out there. Turning remote access off signs every device out.
+- Some things stay on the Mac, for safety: saved keys, entering API keys, remote access itself, and permission levels.
+- A phone's browser works too: with Tailscale on, open `https://<your Mac's address>/app/`.
+
+---
+
 ## Plugins
 
 The app comes with no plugins: install the ones you need under **Settings → Plugins → Discover**, which lists the plugins of each marketplace, PM Bridge Official first. The first time you open it, it fetches the list of the **PM Bridge Official** marketplace ([pm-bridge-marketplace](https://github.com/pm-bridge/pm-bridge-marketplace)). Press **Install**, look at what it will run and confirm; then enable it under **Installed**, where every plugin's card says whether it gives tools, skills or an IM channel. Each plugin is released and updated on its own: **Check for updates** is under **Advanced** on its card.
@@ -219,6 +257,7 @@ You can also add other plugin marketplaces (a git repository, a URL or a local f
 - **Keys go to the keychain**: model keys and plugin passwords live only in the macOS keychain; they are never written to files or logs, and never handed to a persona.
 - **Commands run in a sandbox**: persona commands run in the macOS sandbox, can only write the workspace, and can only reach the sites you allow.
 - **Writes ask you first**: plugin writes and messages sent out need your confirmation by default.
+- **Remote access is off until you turn it on**: it goes only over your own Tailscale network, asks a new device for the remote password and an authenticator code, lists every device and sign-in on the Mac, and keeps keys and security settings on the Mac.
 
 ---
 
