@@ -212,7 +212,7 @@ Your phone, or another computer, can use the same PM Bridge: the same chats, car
 ### On the phone
 
 1. Install Tailscale, sign in to the same account, and keep it on.
-2. Install the PM Bridge phone app (Android 7 or later: the `.apk` attached to a release, when the release includes one).
+2. Install the PM Bridge phone app (Android 7 or later): the `.apk` attached to each release. After that the app checks for new versions itself (**Me** → version).
 3. In the app: **Add a computer → Scan**, and scan the code under step 4 of the Remote access page (or type the address).
 4. Sign in with the remote password and a code from your authenticator. After that, a device asks only for a code, at the day's first sign-in.
 
